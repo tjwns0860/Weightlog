@@ -1,14 +1,22 @@
 services:
   backend:
-    image: choiseojun/weightlog-backend:week4-demo
+    # .env(부트스트랩이 작성)의 값을 사용, 없으면 기존 4주차 값으로 동작
+    image: ${DOCKERHUB_USERNAME:-choiseojun}/weightlog-backend:${IMAGE_TAG:-week4-demo}
     restart: unless-stopped
     expose:
       - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
 
   frontend:
-    image: choiseojun/weightlog-frontend:week4-demo
+    image: ${DOCKERHUB_USERNAME:-choiseojun}/weightlog-frontend:${IMAGE_TAG:-week4-demo}
     restart: unless-stopped
     ports:
       - "8080:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy

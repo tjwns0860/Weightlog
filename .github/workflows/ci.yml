@@ -95,6 +95,8 @@ jobs:
           fingerprint: ${{ secrets.EC2_FINGERPRINT }}
           port: 22
           script: |
+            set -e
             cd ~/Weightlog
-            docker compose -f deploy/compose.yaml pull
-            docker compose -f deploy/compose.yaml up -d --remove-orphans
+            git fetch origin main
+            git checkout ${{ github.sha }}
+            bash deploy/deploy.sh

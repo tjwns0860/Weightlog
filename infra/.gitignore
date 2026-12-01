@@ -1,0 +1,20 @@
+# Terraform 작업 캐시 (init이 생성)
+**/.terraform/
+
+# State: 실제 리소스 ID와 민감한 값이 들어갈 수 있음 → Git 제외, 로컬 보관
+*.tfstate
+*.tfstate.*
+
+# 개인 입력값 (예시 파일 terraform.tfvars.example만 커밋)
+*.tfvars
+!*.tfvars.example
+
+# 저장된 plan, 크래시 로그
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# 개인키·비밀값
+*.pem
+.env

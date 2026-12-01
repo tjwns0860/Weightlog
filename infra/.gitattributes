@@ -1,0 +1,4 @@
+# Windows에서 체크아웃해도 EC2에서 실행될 셸 스크립트가 CRLF로 바뀌지 않도록 고정
+*.tftpl text eol=lf
+*.sh    text eol=lf
+*.tf    text eol=lf

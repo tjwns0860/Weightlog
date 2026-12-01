@@ -1,0 +1,27 @@
+#!/bin/bash
+# EC2 첫 부팅 때 cloud-init이 root로 한 번 실행한다.
+# 달러+중괄호 자리표시자는 terraform templatefile이 내 PC에서 미리 채운다.
+set -eu
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y docker.io docker-compose-v2
+apt-get install -y git curl
+systemctl enable --now docker
+usermod -aG docker ubuntu
+
+cd /home/ubuntu
+git clone '${repo_url}' '${app_dir}'
+cd '${app_dir}'
+git checkout '${repo_ref}'
+
+cd deploy
+cat > .env <<'ENV'
+DOCKERHUB_USERNAME=${dockerhub_username}
+IMAGE_TAG=${image_tag}
+ENV
+
+# 이후 GitHub Actions(ubuntu 사용자)가 git fetch/checkout 할 수 있도록 소유자 변경
+chown -R ubuntu:ubuntu ..
+
+bash deploy.sh
